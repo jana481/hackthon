@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f8f8f8; }
+        a { display: block; margin: 10px 0; padding: 10px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; text-align: center; }
+        a:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Dashboard - Enrollments</h2>
+        <table>
+            <tr><th>Student</th><th>Course</th><th>Day</th><th>Time</th></tr>
+            {% for enr in enrollments %}
+            <tr>
+                <td>{{ enr.student }}</td>
+                <td>{{ enr.course.name }}</td>
+                <td>{{ enr.course.day }}</td>
+                <td>{{ enr.course.start_time }} - {{ enr.course.end_time }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="/admin/courses">Manage Courses</a>
+        <a href="/student/dashboard">Switch to Student Dashboard</a>
+    </div>
+</body>
+</html>
